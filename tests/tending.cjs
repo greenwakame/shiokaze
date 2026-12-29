@@ -1,0 +1,118 @@
+// Extra scenarios run from checks/evening.cjs with TENDING=1.
+const assert=require('node:assert/strict')
+const path=require('node:path')
+module.exports=async(browser,main,url,errors)=>{
+ const p=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true})
+ p.setDefaultTimeout(3500)
+ p.on('pageerror',e=>errors.push(e.message))
+ const file=await main.evaluate(()=>localStorage.getItem(key))
+ const start=async()=>{
+   await p.clock.setFixedTime(new Date('2026-12-27T10:00:00+09:00'))
+   await p.evaluate(x=>localStorage.setItem(key,x),file)
+   await p.reload()
+ }
+ const photo=async name=>{
+   await p.waitForTimeout(1150)
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+   if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,'care-'+name+'.png')})
+ }
+ const click=sel=>p.tap(sel)
+ const close=()=>click('dialog form button')
+ const choose=n=>click('#options>button:nth-of-type('+n+')')
+ await p.goto(url);await start()
+ await click('#port')
+ for(const n of await p.evaluate(()=>s.orders.flatMap((o,i)=>o.every(([k])=>items[k].price)?[i+1]:[])))await choose(n)
+ await close()
+ await photo('seeds')
+ const sow=async()=>{while(await p.locator('.seedPack:enabled').count())await p.locator('.seedPack:enabled').first().tap()}
+ await sow()
+ // The order slips and mail can push the field above the viewport on a phone.
+ await p.locator('#beds').scrollIntoViewIfNeeded()
+ await photo('sown')
+ const row=await p.locator('#land button').first().boundingBox()
+ await p.mouse.move(row.x+5,row.y+30);await p.mouse.down();await p.mouse.move(row.x+row.width*2.7,row.y+30,{steps:10});await p.mouse.up()
+ assert(await p.evaluate(()=>s.mine.slice(0,3).every(x=>x.water)&&!el('sheet').open))
+ await click('#cans button:enabled')
+ assert(await p.evaluate(()=>s.mine.every(x=>!x||x.water)))
+ await click('.capture')
+ await photo('water')
+ await p.reload()
+ assert.equal(await p.locator('.capture').count(),0)
+ await p.evaluate(()=>{
+   while(s.mine.some(Boolean))el(el('all').disabled?'next':'all').click()
+   const choose=i=>document.querySelectorAll('#options>button')[i].click()
+   el('port').click();choose(3);if(!el('sell').disabled)el('sell').click()
+   el('port').click()
+   s.orders.forEach((o,i)=>{if(o.every(([k])=>items[k].price))choose(i)})
+   document.querySelector('dialog form button').click()
+ })
+ await photo('tip')
+ assert.equal(await p.evaluate(()=>shortfall(s)[1]),9)
+ await p.locator('.helpTip').filter({hasText:'トマト'}).first().tap()
+ await click('#land .shareSpot')
+ await click('#home')
+ assert.equal(await p.evaluate(()=>shortfall(s)[1]),8)
+ await sow()
+ for(const b of await p.locator('#cans button').all())await b.tap()
+ await p.evaluate(()=>{
+   while(s.mine.some(Boolean))el(el('all').disabled?'next':'all').click()
+   if(!canSail(s))throw Error('need another batch')
+ })
+ console.log('Boat 23 fits in 6 plots after one tomato from a neighbor')
+ await click('.routeHint')
+ assert(await p.evaluate(()=>el('options').textContent.includes('食堂の特別注文')))
+ await close()
+ for(const width of [320,1240]){
+   await p.setViewportSize({width,height:844});await photo('farm'+width)
+ }
+ await p.setViewportSize({width:390,height:844})
+ await start()
+ for(const k of [1,2]){
+   await start()
+   await click('#land button:first-child');await choose(k+1)
+   await click('#cans button:enabled');await click('#next');await click('#all')
+   await photo('second')
+   await click('.regrow')
+   const before=await p.evaluate(k=>[s.harvests,s.basket[k],s.coins,s.fair.best,s.fair.mutations,level(s)],k)
+   await click('#next');await click('#all')
+   before[1]+=2
+   assert.deepEqual(await p.evaluate(k=>[s.harvests,s.basket[k],s.coins,s.fair.best,s.fair.mutations,level(s)],k),before)
+   assert.equal(await p.locator('.regrow').count(),0)
+ }
+ await start()
+ await click('#land button:first-child');await choose(2)
+ await p.clock.setFixedTime(new Date('2026-12-27T12:00:00+09:00'))
+ await p.reload()
+ await photo('welcome')
+ assert(await p.isVisible('#welcome'))
+ const letters=await p.evaluate(()=>s.letters.map(x=>x.message))
+ await p.reload()
+ assert.deepEqual(await p.evaluate(()=>s.letters.map(x=>x.message)),letters)
+ await click('#welcome .primary')
+ assert(await p.evaluate(()=>s.host>=0))
+ await click('#home')
+ // Exercise each species via the real catch button under controlled weather and boat fixtures.
+ const rain=await p.evaluate(()=>Array.from({length:4},(_,i)=>'2026-12-'+(25+i)).find(d=>dayId(d)%4===1))
+ await p.clock.setFixedTime(new Date(rain+'T12:00:00+09:00'))
+ await p.evaluate(()=>{
+   s.day=today()
+   const seen=new Set()
+   for(let n=0;n<6;n++){
+     s.boat=30+n
+     show('test')
+     const id=+document.querySelector('.capture').dataset.kind
+     document.querySelector('.capture').click()
+     if(document.querySelector('.capture')||!book.creatures.includes(id))throw Error('double reward')
+     seen.add(id)
+     s.mine[0]=plot(1,s.now+90)
+   }
+   if(seen.size!==6)throw Error('missing species')
+   show('test')
+ })
+ await click('#album');await click('#insects');await photo('book');await close()
+ await p.clock.setFixedTime(new Date('2027-01-01T00:01:00+09:00'))
+ await p.reload()
+ assert.deepEqual(await p.evaluate(()=>[s.boat,s.coins,book.creatures.length,s.garden.welcome]),[0,36,6,null])
+ await p.close()
+ console.log('Care scenarios PASS')
+}

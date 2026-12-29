@@ -1,0 +1,98 @@
+main{padding-top:16px}
+.layout{margin:10px 0}
+.ribbon{margin-top:6px}
+.destinations{display:flex;align-items:stretch;gap:6px;margin-top:12px}
+.destinations button{flex:auto;color:var(--ink);background:#fffdf4;box-shadow:0 2px 0 #69562a1c;white-space:nowrap}
+.destinations #port{color:white;background:#265a50}
+#feast{color:#963c23;background:#fff4da}
+#voyage{background:linear-gradient(110deg,#f9ebcb,#fff8e4)}
+#guide,#task{font-size:14px;margin:6px 0}
+#action{background:var(--ink);color:white;width:100%;min-height:40px;padding:6px}
+#boards{font-weight:bold;color:#9a4b24}
+#log{max-height:220px;overflow:auto}
+section{padding:15px}
+#land.expanded{aspect-ratio:1.5;grid-template-rows:repeat(3,1fr)}
+#land .sign{position:absolute;top:4%;right:5%;font-weight:bold;color:#784722;background:#ffefa7;border-radius:12px;padding:0 7px;font-size:13px}
+#town:not([hidden]){display:flex;align-items:center;justify-content:center;background:#dae18d;box-shadow:inset 0 2px 8px #45651c42;gap:2%}
+#town .icon{margin:0;width:9%;height:auto;aspect-ratio:1}
+.festive .coast:after{inset:auto 0 0;mask-image:none;height:10%;background:radial-gradient(ellipse 6px 55%,#ffdf70,#ff6b22 68%,transparent 75%) 0 0/8% 100%;filter:drop-shadow(0 0 5px #ffc65a);animation:none!important}
+.extras{margin:0 0 6px}
+.extras button{flex:1;font-size:13px;color:var(--ink)}
+#event.pending{background:#fee4a2;color:#763618;border-color:#e8bc61}
+dialog{width:min(460px,95%);max-height:88dvh;overscroll-behavior:contain;padding:0 18px 18px}
+dialog.wide{width:min(575px,95%)}
+dialog>.line{position:sticky;top:0;padding:14px 0 9px;background:#fffdf6;z-index:3;border-bottom:1px dashed var(--line);margin-bottom:12px}
+dialog>.line button{white-space:nowrap}
+body:has(dialog[open]){overflow:hidden}
+.intro{font-size:14px}
+#options button:not(:disabled):hover{border-color:#779c7d;filter:none}
+#options button{display:flow-root;min-height:46px}
+#options button.selected{background:#e5f0d9;color:#254937;border-color:#81ac7e}
+#options button:disabled{opacity:.68}
+#options .intro h3{margin:16px 0 5px;font-size:16px;color:var(--ink)}
+.notice,#hint{padding:9px;background:#f7edce;border-radius:8px;margin:9px 0;font-weight:bold}
+.icon,.pup{display:inline-block;vertical-align:middle;height:48px;width:48px;background-size:300% 300%;background-repeat:no-repeat;margin-right:8px}
+button>.icon{float:left}
+.icon.goods{background-image:url(goods.webp)}
+.icon.shops{background-image:url(shops.webp)}
+.icon.friends{background-image:url(friends.webp)}
+.icon.actors{background-image:url(actors.webp)}
+.icon.produce{border-radius:50%;background-image:url(day.webp);background-size:470% 313%}
+.icon.p0{background-position:11% 92%}
+.icon.p1{background-position:11% 45%}
+.icon.p2{background-position:86% 94%}
+.icon.p3{background-position:91% 43%}
+.icon.p4{background:url(special.webp) var(--special-pos) 100%/300% 200%}
+.pup{background-image:url(pug.webp);background-position:0 13%;background-size:300% 300%;aspect-ratio:1.5}
+.collection{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.collection>div{border-radius:10px;background:#f7f0d8;padding:6px;font-size:13px;text-align:center;font-weight:bold}
+.collection .icon{display:block;margin:0 auto}
+.collection small{font-size:11px}
+.unseen .icon{filter:grayscale(1);opacity:.35}
+.card{display:grid;overflow:hidden;border-radius:12px;background:#393337;color:white;text-align:center}
+.card img{width:100%}
+.card strong{padding:8px}
+.guests,.queue{margin:10px 0;font-size:13px}
+.queue .icon{width:14%;height:auto;aspect-ratio:1;margin-right:2%}
+.guests .icon{width:30px;height:30px;margin:0 5px}
+#board{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px;margin:10px auto;max-width:370px}
+#board button{margin:0;padding:2px;text-align:center;aspect-ratio:1;display:grid;place-items:center;min-width:0;background:#f6e9c9}
+#board button:disabled{opacity:.9}
+#board button.water{background:#b8dce4}
+#board button.possible{outline:2px solid #428567;outline-offset:-2px;background:#ccecc3}
+#board .icon,#board .pup{margin:0;width:88%;height:auto;aspect-ratio:1}
+#board .pup{aspect-ratio:1.5}
+.sea{position:relative;background:url(day.webp) 54% 13%/260% auto;height:160px;overflow:hidden;margin:12px 0;border-radius:12px}
+.sea>.bobber{position:absolute;left:47%;top:56%;width:13px;height:32px;border-radius:50%;background:linear-gradient(#ec3921 50%,white 50%);box-shadow:0 2px 0 #476777}
+.sea.hit>.bobber{top:82%;height:10px;outline:5px solid #ffffffa6}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .sea:not(.hit)>.bobber{animation:bob 1.2s infinite alternate ease-in-out}
+ html:not(.quiet) .card img{animation:reveal 1s ease-out}
+}
+@keyframes bob{to{translate:8px 6px}}
+@keyframes reveal{from{opacity:.4;scale:1.05}}
+@media(max-width:840px){
+ .destinations{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-top:8px}
+ .destinations button,.tools.extras button{white-space:normal;line-height:1.35;font-size:12px;padding:6px 3px}
+ .tools.extras{margin-top:0}
+ #port,#build,#feast{word-break:keep-all}
+ #log{max-height:190px}
+}
+@media(max-width:380px){
+ .destinations button{font-size:11px;padding:4px 0;word-break:normal!important}
+ .tools.extras button{font-size:11px}
+ .icon{width:39px;height:39px}
+ #options button{padding:8px}
+ dialog{padding:0 11px 12px}
+}
+.icon.beach{background-image:url(beach.webp);background-size:200% 200%}
+.sample{text-align:center;font-size:18px;font-weight:bold}
+.sample .icon{display:block;width:90px;height:90px;margin:10px auto}
+.track{background:var(--island) center top/150% auto;aspect-ratio:2;border-radius:12px;position:relative;overflow:hidden}
+.track:before{content:"";position:absolute;inset:84% 0 0;background:#f1cc8c}
+.track .pup,.track .beach{position:absolute;height:auto;bottom:8%;left:8%;width:20%;filter:drop-shadow(0 4px 2px #62441845)}
+.track .beach{width:15%;aspect-ratio:1;left:105%}
+#board button .icon.beach{width:94%}
+.crop-name{position:absolute;top:6%;left:5%;background:#fff9e7de;color:#554628;padding:1px 7px;border-radius:12px;font-size:12px}
+@media(max-width:540px){.crop-name{font-size:10px;padding:0 4px}.sign{font-size:10px!important}}
+#options button:nth-of-type(5):not(:has(.p4)):not(.selected){background:#fffdf6;border-color:var(--line)}

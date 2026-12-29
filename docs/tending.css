@@ -1,0 +1,70 @@
+.icon.sachets{background-image:url(sachets.webp)}
+.icon.gardeners{background-image:url(gardeners.webp)}
+.icon.tending{background-image:url(tending.webp)}
+#beds:has(#cans:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) clamp(44px,8%,60px)}
+#beds:has(#cans:not([hidden])) #land{touch-action:pan-y pinch-zoom;width:100%;min-height:126px}
+#cans:not([hidden]){display:grid;grid-auto-rows:1fr;background:#ead8ad}
+#cans button{background:#fff3cd;border:1px solid #d9b576;color:var(--ink);padding:1px;border-radius:8px;line-height:1.1}
+#cans small{display:block;font-size:11px}
+#cans .icon{float:none;display:block;margin:auto;width:36px;height:36px}
+#cans button:disabled{opacity:.58}
+#garden{margin:6px 0 12px;background:#fffdf6;border-radius:14px;padding:8px;border:1px solid #e0d8c4}
+#garden button,#welcome button{text-align:left;line-height:1.4;padding:6px 9px;min-height:44px;font-size:13px}
+#garden small{font-size:12px;display:block;font-weight:500}
+#garden .icon,#welcome .icon,.creatureRow .icon{float:left;margin:0 6px 0 0;width:39px;height:39px}
+#packets,#second,#advice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(164px,100%),1fr));gap:5px}
+#packets:not(:empty),#second:not(:empty),#advice:not(:empty){padding-bottom:7px}
+#packets>small{grid-column:1/-1;color:var(--ink)}
+#garden .seedPack{background:#fff4cc;color:#573817;border-color:#e2c679}
+#garden .seedPack:disabled{background:#efeee3;color:#415340;opacity:.8}
+#garden .regrow{background:#e9f5e2;border-color:#bed5aa}
+#garden .clearRoots{font-size:12px;text-align:center}
+#garden .helpTip,#garden .trail{background:#fcead7}
+#garden .routeHint{background:#f0f4ed}
+#wildlife{display:flex;gap:6px;align-items:center;justify-content:space-between;border-top:1px dashed var(--line);padding-top:5px}
+#wildlife .capture{border:none;flex:1;background:transparent;color:var(--ink)}
+#wildlife button:last-child{flex:none;font-size:11px}
+.creatureRow{border-bottom:1px solid var(--line);min-height:60px;padding:8px 0}
+#welcome{display:flow-root;background:#fff3d3;border:1px solid #e6bf7c;padding:12px;border-radius:14px;font-size:14px}
+#welcome[hidden]{display:none}
+#welcome button{margin:7px 5px 0 0}
+#land .wetSoil:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 39%,#083d4857);pointer-events:none}
+#land .shareSpot{outline:4px solid #ffd238;outline-offset:-5px;box-shadow:inset 0 0 20px 5px #ffff94}
+#land .growth{position:absolute;inset:0;display:grid;place-items:center;background:var(--island) 51.3% 100%/338% 265%;pointer-events:none}
+#land .wetSoil .growth{background:linear-gradient(#1545201a,#06352f59),var(--island) 51.3% 100%/338% 265%}
+#land .growth .icon{height:94%;width:auto;aspect-ratio:1;margin:0}
+#land .foot{position:absolute;top:29%;left:1%;border-radius:9px;padding:1px 3px;background:#ffface;font-size:10px;z-index:1}
+#land .foot .icon{width:15px;height:15px;margin:0}
+.crawler{position:absolute;top:10%;right:3%;width:31%;min-width:28px;aspect-ratio:1;z-index:2;filter:drop-shadow(0 1px 2px #fffb9d)}
+.crawler .icon{display:block;width:100%;height:100%;margin:0}
+.careFx{position:absolute;pointer-events:none;left:47%;top:16%;z-index:3}
+.sown{background:#ffce55;border:1px solid #aa6b34;border-radius:70% 20%;width:9px;height:11px;box-shadow:10px -8px #efb73d,-12px -14px #fff295;animation:scatterSeed .52s ease-in both}
+.splashed{color:#123d49;background:#c1f6ff;border-radius:16px;font-size:12px;padding:0 5px;animation:careRise .78s ease-out both}
+.splashed:before{content:'＋1'}
+@keyframes scatterSeed{from{translate:0 -42px;rotate:70deg}to{translate:0 35px;opacity:0}}
+@keyframes careRise{to{translate:0 -20px;opacity:0}}
+@keyframes bugWalk{0%{translate:0 0;rotate:8deg}50%{translate:-16% 25%;rotate:-8deg}100%{translate:-23% 9%;rotate:12deg}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .crawler{animation:bugWalk 3.7s infinite alternate ease-in-out}
+ html:not(.quiet) #land .shareSpot{animation:glowPier 1.5s infinite alternate}
+}
+@media(max-width:540px){
+ #garden{padding:6px}
+ #garden .icon{width:30px;height:30px;margin-right:3px}
+ #garden .seedPack{padding:5px 3px;font-size:12px}
+ #garden .seedPack small{font-size:10px}
+ #packets{grid-template-columns:1fr 1fr}
+ #land .tag{font-size:11px;padding:2px 4px}
+ #cans .icon{width:29px;height:29px}
+ #beds:has(#cans:not([hidden])) #land.expanded{min-height:195px}
+ #beds:has(#cans:not([hidden])) #land.hills{min-height:260px}
+}
+
+.pugReply{position:absolute;bottom:0;right:18%;width:15%;aspect-ratio:1;animation:pugJoy 1.65s both;z-index:3}
+.pugReply .icon{width:100%;height:100%;margin:0}
+@keyframes pugJoy{0%,100%{translate:0 65%;opacity:0}25%,76%{translate:0 -4%;opacity:1}50%{translate:0 8%}}
+#land .extraFruit{position:absolute;right:1%;top:36%;border-radius:8px;background:#fff7c5;font-size:11px;padding:1px 4px}
+@media(max-width:370px){
+  header{gap:4px}.clock{font-size:12px;gap:4px}.money{padding:3px 5px}
+  #now{font-size:11px;white-space:nowrap}#season{font-size:12px}
+}

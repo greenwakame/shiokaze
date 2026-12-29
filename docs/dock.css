@@ -1,0 +1,56 @@
+.icon.dock{background-image:url(dock.webp)}
+#manifest,#dockTip{display:flex;align-items:center;flex-wrap:wrap;gap:6px;color:#275449}
+#garden :is(#manifest,#dockTip,#postNews):not(:empty){margin-bottom:8px}
+.slipTitle{display:flex;align-items:center;width:100%;gap:5px;font-size:14px}
+#garden .slipTitle .icon{width:37px;height:37px;margin:0}
+#garden .slipTitle button,#garden .otherSeeds{margin-left:auto;text-decoration:underline;background:transparent;border:none;padding-inline:4px;font-size:12px}
+#garden .orderSlip{flex:1 1 250px;border-color:#d9ba7c;background:linear-gradient(115deg,#fff8dc,#fff3df);color:#774612;position:relative;padding:9px 10px}
+#garden .goodsPair{border-color:#9cc5c4;background:linear-gradient(115deg,#ecf8f5,#e1f3f0);color:#184e4a}
+.orderSlip b,.orderSlip strong,.orderSlip small{display:block}
+#garden .orderSlip small{font-size:12px;clear:both;color:#52493b;padding-top:5px}
+#garden .orderSlip .crew{float:right;margin-left:3px}
+#garden .orderSlip .crew .icon{float:none;margin:0;width:36px;height:36px;border-radius:50%;background-color:#ffffffb5;box-shadow:0 0 0 2px #fff}
+#garden .orderSlip .crew .icon+.icon{margin-left:-5px}
+.orderSlip strong{font-size:12px;font-weight:500}
+.otherPair{width:100%}
+.otherPair button{width:100%;margin-top:5px}
+#garden .changePair{flex:auto;background:#e7f1df;color:var(--ink);border-color:#c3dabc}
+#dockTip:empty,#manifest:empty,#postNews:empty,#feedOffer:empty{display:none}
+#dockTip>small{width:100%;color:#34594c}
+#garden .sideSeed,#garden .goShop,#garden .saveFeed,#options .saveFeed{background:#fff4dc;color:#733d0a;border:1px solid #e4c582;flex:auto}
+#garden .saveFeed.saved,#options .saveFeed.saved{background:#eaf4db;color:#36572c;border-color:#a5c581}
+#garden .usefulRoot{border:2px solid #6a9a44}
+#land .bugHelp{outline:4px solid #f7c43d;outline-offset:-4px}
+#options .saleRecap,#options .shipRecap{padding:10px 12px;border-radius:12px;background:#eef5e8;color:#294b37;margin-top:10px;display:flow-root}
+#options .saleRecap{background:#fff1d4;color:#723f14}
+#options .shipRecap .icon{float:right}
+#options .saleRecap p,#options .shipRecap p{font-size:13px;padding:3px 0}
+#options .withSale{font-size:15px;text-align:center}
+#options .withSale[disabled]{display:none}
+#pickSale{margin-top:8px}
+#pickSale summary{cursor:pointer;padding:10px 1px;font-size:14px;font-weight:bold;color:var(--ink)}
+#options .saleToggle{font-size:13px;padding:6px 8px;text-align:center;color:#70441a;background:#fff4dc}
+#options .saleToggle[aria-pressed=true]{background:#eaf4db;color:#36572c}
+#garden .collectGoods{background:#eaf4db;border-color:#97bd78;color:#275942}
+#garden .otherSeeds{padding-inline:8px}
+#dockTip .sideSeed{flex-basis:170px}
+#garden .sideSeed small{font-size:11px}
+.saleRow{display:flex;align-items:center;gap:6px;border-bottom:1px dashed #d6d3bd;padding:6px 0;font-size:13px}
+.saleRow .icon{width:32px;height:32px;flex:none;margin:0}
+.saleRow select{margin-left:auto;min-height:44px;border-radius:8px;background:#fffdf4;border:1px solid #c9c7ab;font:inherit;color:var(--ink);max-width:46%}
+#garden .openThanks,#options .openThanks{width:100%;background:#fff0da;color:#844024;border:1px solid #e7ba91}
+#seaAlbum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#options #seaAlbum button{padding:6px;background:#fffaf0;font-size:13px}
+#options #seaAlbum .icon{display:block;float:none;margin:0 auto 5px}
+#options #seaAlbum button:disabled{opacity:.86}
+#options #seaAlbum small{font-size:12px}
+.seaPrint{display:block;background:url(thanks.webp) 0 0 / 200% 300% no-repeat;aspect-ratio:1.5;margin:0 auto 6px;clip-path:inset(1% round 5px)}
+.seaLetter{padding:10px;background:white;box-shadow:0 2px 6px #673d201f}
+.seaLetter p{line-height:1.9;padding:10px 0}
+@media(max-width:380px){
+ #garden .slipTitle .icon{display:none}
+ #garden .slipTitle{font-size:13px}
+ #garden .orderSlip .crew .icon{width:28px;height:28px}
+ #garden .orderSlip{padding:8px}
+ #seaAlbum{grid-template-columns:1fr}
+}

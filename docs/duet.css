@@ -1,0 +1,50 @@
+.bookArt{display:block;width:100%;aspect-ratio:1;background:url(fieldbook.webp) no-repeat 0 0/300% 200%;border-radius:12px}
+.bookArt.giftArt{background-image:url(giftbook.webp)}
+.spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;background:linear-gradient(90deg,#faf1d2,#fffdf6 47%,#decda0 50%,#fffdf6 53%,#faf1d2);border-radius:14px;padding:9px;margin:10px 0;border:1px solid #dfc19b;box-shadow:0 2px 0 #ab8a5c}
+.spread .blankLeaf,#options .spread .leaf{padding:4px 4px 8px;margin:0;text-align:center;align-content:center;font-size:14px;border:1px dashed #c4ae82;border-radius:12px}
+#options .spread .leaf{background:#fffef6;border:1px solid #ddc995;box-shadow:0 2px 0 #7e694522}
+.spread small{display:block;font-size:12px;line-height:1.48;padding:4px 2px 0}
+.spread .partyFrame{margin:0}
+.spread .blankLeaf:before{content:'✿';display:block;color:#ae773a;font-size:24px}
+.stampLine,#duetCare:not([hidden]){display:flex;align-items:center;gap:6px;margin:8px 0 4px;padding:5px 8px;border-radius:12px;background:#edf3db;color:#325343;font-size:13px}
+#duetCare span:not(.bookArt){flex:1;min-width:80px}
+#duetCare{flex-wrap:wrap}
+#duetCare button{font-size:13px;min-height:40px;padding:5px 9px}
+#duetCare .bookArt,#duetCare .icon,#duetCare .gardenSprite{width:46px;height:46px;margin:0}
+.duetToken{display:inline-block;flex:none;width:40px;aspect-ratio:1.125;background:url(pawsteps.webp) no-repeat calc(var(--col)*100%/3) 100%/400% 300%;vertical-align:middle}
+button>.duetToken{float:left;margin-right:8px}
+.visitor.cameo{width:28%;left:38%;bottom:4%}
+.cameo .bookArt{border-radius:50%;outline:2px solid #fff7ce}
+.partyControls label:nth-child(4){grid-column:1/-1;display:flex;gap:6px;align-items:center;white-space:nowrap}
+.partyControls label:nth-child(4) select{flex:1}
+.procession{position:absolute;inset:28% 0 auto;display:flex;align-items:center;justify-content:center;gap:3%}
+.march{width:16%;aspect-ratio:1;filter:drop-shadow(1px 2px 1px #6c451753)}
+.march>*{display:block;width:100%;height:100%;margin:0}
+.celebration0{background:radial-gradient(ellipse,#ffc6e787,transparent 65%)}
+.celebration1{top:41%}
+.celebration2{background:radial-gradient(ellipse,#f5bc35b0,transparent 68%)}
+.celebration3{background:radial-gradient(ellipse,#fffbe5cc,transparent 70%)}
+.celebration3 .march{width:22%}
+.poseArt{display:inline-block;vertical-align:middle;width:44px;aspect-ratio:1.125;background:url(pawsteps.webp) no-repeat 0 0/400% 300%}
+.poseArt.posePig{background-position-y:50%}
+button>.poseArt{float:left;margin-right:8px}
+.partyPiece>.poseArt,.march>.poseArt{width:100%;height:100%}
+#duetCare .poseArt{width:52px}
+.duetPostcard{display:block;aspect-ratio:1;width:100%;max-width:420px;border-radius:12px;margin:6px auto;background:url(parades.webp) no-repeat 0 0/200% 200%}
+.storyDone{display:block;width:100%;border-radius:16px;margin-bottom:8px}
+button .duetPostcard,.partyFrame+p .duetPostcard{display:inline-block;width:54px;vertical-align:middle;margin:0 8px 0 0}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .procession:not(.celebration3){animation:meander 10s linear infinite}
+ html:not(.quiet) .celebration0 .march{animation:floatPetal 3s ease-in-out infinite alternate}
+ html:not(.quiet) :is(.celebration1,#duetCare,.visitor) .poseRabbit{animation:footfalls 1.6s steps(1) infinite,hopTrail 1.6s ease-in-out infinite}
+ html:not(.quiet) :is(.celebration1,#duetCare,.visitor) .posePig{animation:footfalls 2.5s steps(1) infinite}
+ html:not(.quiet) .celebration2 .march{animation:supper 2.5s ease-in-out infinite alternate}
+ html:not(.quiet) .celebration3{animation:photoFlash 6s ease-out infinite}
+ html:not(.quiet) .procession .step1{animation-delay:-.5s}
+}
+@keyframes footfalls{0%,90%{background-position-x:0}18%{background-position-x:33.333%}36%{background-position-x:66.667%}60%{background-position-x:100%}}
+@keyframes hopTrail{0%,14%,40%,100%{translate:0}27%{translate:0 -26%}}
+@keyframes meander{0%{translate:22% 0}50%{translate:-21% 0}100%{translate:22% 0}}
+@keyframes floatPetal{to{translate:0 -28%;rotate:10deg}}
+@keyframes supper{to{filter:drop-shadow(0 0 8px #ffe196);translate:0 -8%}}
+@keyframes photoFlash{0%,40%,49%,100%{filter:brightness(1)}44%{filter:brightness(1.5)}}

@@ -1,0 +1,62 @@
+.icon.pier{background-image:url(pier.webp)}
+#quay{display:block;width:100%;background:#244c49;padding:5px;color:#fff7d1;margin:10px auto;border:0}
+#quay[hidden]{display:none}
+#quay small{display:block;font-size:12px;margin:5px 4px 2px}
+.quayScene,.nightBay{isolation:isolate;position:relative;overflow:hidden;border-radius:12px;aspect-ratio:2.16;background:#6bcada}
+.quayScene:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#eab972 0 10%,#78bcca 11%,#ccefeebe 31%,transparent 68%),url(bay.webp) 0 100%/200% 200%;z-index:-1}
+.quayScene.morning:before{filter:saturate(.75) brightness(1.1)}
+.quayScene.evening:before{filter:sepia(.55) saturate(1.8)}
+.quayScene.night:before{background:linear-gradient(0deg,#855937 0 10%,#28577e 12%,transparent 50%),url(marina.webp) center/cover}
+.booths,.parade{display:flex;justify-content:space-around;align-items:end;position:absolute;inset:auto 0 13%}
+.booths span{width:30%;position:relative}
+.booths .icon,.blueprints .icon{display:block;width:100%;height:auto;aspect-ratio:1;margin:0}
+.booths .icon{filter:drop-shadow(0 3px 3px #4c2c1f66)}
+.spot1 .icon:after{position:absolute;content:"";inset:98% 12% -8%;border-radius:50%;border-bottom:2px solid #ffffefa8}
+.spot2:before,.spot2:after{content:"";position:absolute;width:9%;aspect-ratio:1;bottom:88%;right:29%;border-radius:50%;background:#fffee6bd;filter:blur(2px)}
+.spot2:after{right:40%;bottom:96%}
+.parade{inset:auto 8% 0;justify-content:center}
+.parade .icon{width:14%;height:auto;aspect-ratio:1;margin:0;filter:drop-shadow(0 2px 2px #2621284d)}
+.wing{position:absolute;left:8%;top:11%;font-style:normal}
+.bulbs{position:absolute;inset:0 0 auto;height:14%;background:radial-gradient(ellipse 13% 33% at 50% 51%,#fff9ce,#ffac28 76%,transparent 80%) 0 0/10% 100%;filter:drop-shadow(0 0 4px #ffd04c);border-top:1px solid #6f4c34}
+.request{display:flow-root;background:#e6f0df;padding:10px;border-radius:14px}
+.request .icon{width:25%;aspect-ratio:1;height:auto;float:left}
+.supplies,.acts,.mix{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.supplies span{background:#ffe9cc;color:#7c3611;border-radius:12px;padding:6px 9px;font-weight:bold;font-size:13px}
+.supplies .got{background:#e1efd5;color:#205444}
+.supplies .icon,.supplies .produce{display:inline-block;position:static;width:32px;height:32px;margin:0 5px 0 0;transform:none;vertical-align:middle}
+.mix label{flex:1;min-width:min(100%,138px);font-weight:bold;font-size:13px}
+.mix select{display:block;font:inherit;font-size:14px;padding:8px 4px;width:100%;border:1px solid #c8ba93;background:#fff;color:var(--ink);border-radius:10px;min-height:44px}
+#options .acts button{flex:1;padding:5px 0;text-align:center;margin:0}
+#options .acts [aria-pressed=true]{background:#27554b;color:white}
+.nightBay{aspect-ratio:16/9;background:url(marina.webp) center/cover}
+#sparks{display:block;width:100%;height:auto}
+#caption{text-align:center;font-weight:bold;color:#98452a}
+.print{background:url(prints.webp) 0 0/200% 200%;width:min(100%,320px);aspect-ratio:1;border-radius:12px;margin:auto}
+.blueprints,.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12px}
+.blueprints span,.posters span{background:#f5ecd3;border-radius:10px;padding:5px;display:grid;place-items:center}
+.posters{grid-template-columns:1fr 1fr}
+.posters span{min-height:70px}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.quiet) .spot1{animation:rockBoat 3s ease-in-out infinite alternate}
+  html:not(.quiet) .spot2:before,html:not(.quiet) .spot2:after{animation:steam 2.4s linear infinite}
+  html:not(.quiet) .spot2:after{animation-delay:-1.2s}
+  html:not(.quiet) .parade{animation:stroll 10s ease-in-out infinite alternate}
+  html:not(.quiet) .night .parade{animation-duration:22s}
+  html:not(.quiet) .day .parade{animation-duration:7s}
+  html:not(.quiet) .parade .icon{animation:stepPier .6s ease-in-out infinite alternate}
+  html:not(.quiet) .parade .icon:nth-child(odd){animation-delay:-.6s}
+  html:not(.quiet) .wing{animation:wing 5s ease-in-out infinite alternate}
+  html:not(.quiet) .bulbs{animation:glowPier 1.3s ease-in-out infinite alternate}
+}
+@keyframes glowPier{to{opacity:.65}}
+@keyframes wing{50%{translate:150% 70%}to{translate:280% -30%;rotate:32deg}}
+@keyframes rockBoat{to{translate:0 5%;rotate:3deg}}
+@keyframes steam{to{translate:-40% -290%;scale:2;opacity:0}}
+@keyframes stepPier{to{translate:0 -7%;rotate:4deg}}
+@keyframes stroll{from{translate:-9% 0}to{translate:9% 0}}
+/* Keep the edges of adjoining illustrations outside each cell. */
+.icon.pier{clip-path:inset(1% 3% 2% 2% round 8%)}
+.icon.pier:is(.tile2,.tile3,.tile4,.tile5){clip-path:inset(0 1% 4.5% 1%)}
+.icon.pier.tile6{clip-path:polygon(1% 0,94% 0,94% 54%,100% 69%,100% 98%,1% 98%)}
+.icon.pier.tile7{clip-path:inset(0 8% 2% 1%)}
+.icon.pier.tile8{clip-path:inset(0 1%)}

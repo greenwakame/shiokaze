@@ -1,0 +1,59 @@
+.icon.hillView{background-image:url(hills.webp)}
+.icon.cultivars{background-image:url(cultivars.webp)}
+.icon.grove{background-image:url(grove.webp)}
+.icon.trimmings{background-image:url(trimmings.webp)}
+#hillGate:not([hidden]){display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:5px 8px;border:1px solid #bccfa4;background:#faf8e6;color:#265a50;margin:6px 0;font-size:14px}
+#hillGate small{display:block;color:#97522c}
+#hillGate .hillStrip{width:45%;max-width:170px;gap:2px;margin:0}
+#hillGate .vista{border-radius:6px}
+.hillStrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:6px 0 10px}
+.vista,.hillPhoto{display:block;position:relative;aspect-ratio:1;overflow:hidden;border-radius:16px;isolation:isolate;box-shadow:0 2px 0 #4735172b}
+.hillPhoto{background:url(keepsake.webp) 0 0/200% 300%;aspect-ratio:1.5}
+.vista .hillView,.twilight{display:block;position:absolute;inset:-1%;width:102%;height:102%;margin:0;border-radius:0}
+.wild .hillView{filter:saturate(.5) sepia(.24) brightness(.92)}
+.wild:after{content:"着工前";position:absolute;left:6%;top:6%;padding:1px 6px;font-size:11px;background:#fff9dfd9;border-radius:10px}
+#hillGate .wild:after{display:none}
+.returnedHill{display:flex;max-width:49%}
+.returnedHill .icon{width:clamp(29px,7vw,44px);height:auto;aspect-ratio:1;margin:0}
+.icon.grove[style*="0% 100%"]{clip-path:inset(0 7% 0 0)}
+.twilight{background:linear-gradient(#172169cc,#42428570);mix-blend-mode:multiply}
+.vista .orn{position:absolute;display:block;width:26%;bottom:6%;left:4%;aspect-ratio:1}
+.vista .orn .icon,#land .hillPlant .icon{display:block;width:100%;height:100%;margin:0;filter:drop-shadow(0 1px 1px #53321057)}
+.icon.cultivars,.vista .orn .cultivars,#land .hillPlant .cultivars{filter:url(#petalCut) drop-shadow(0 2px 1px #53321057)}
+.vista .rail{width:47%;bottom:19%;left:52%}
+.vista .oak{width:22%;bottom:17%}
+.vista .tree1{left:37%}.vista .tree2{left:74%}
+.vista .blooms{width:31%;left:21%;bottom:1%}
+.vista .lanterns{width:21%;bottom:21%;filter:drop-shadow(0 0 7px #ffdb45)}
+.vista .lamp2,.vista .starlight{left:77%;width:21%}
+.vista .grazer{width:31%;left:45%}.vista .pos1{left:67%;bottom:2%}
+.vista .puppy{width:34%;left:53%;bottom:7%}
+.vista .glider,.vista .bumble{width:14%;bottom:39%;left:33%}
+.vista .bumble{left:60%;bottom:32%}
+.vista .guest{bottom:38%;left:12%}.vista .guest.pos1{left:36%}.vista .guest.pos2{left:60%}
+.fireflies{position:absolute;width:2%;aspect-ratio:1;border-radius:100%;left:31%;top:52%;background:#fffeb7;box-shadow:0 0 8px gold,27px 34px 4px gold,-15px -20px 1px #ffffb0,65px -40px 3px gold}
+.podium{display:flex;gap:4px;text-align:center;font-size:12px;justify-content:center}
+.podium>span{flex:1;background:#fff4d8;border-radius:10px;padding:4px}
+.hillPrize{display:block;position:relative;width:50px;margin:auto}
+button>.hillPrize{float:left;margin-right:8px}
+.hillPrize .icon{display:block;margin:0;width:46px;height:46px}
+.hillPrize .icon.trimmings{position:absolute;width:24px;height:24px;bottom:0;right:0}
+.hillPlant{display:block;position:absolute;height:85%;top:0;aspect-ratio:1;pointer-events:none}
+.hillPlant.bud{height:62%;top:14%}
+#land .hillPlant .icon:last-child:not(:first-child){position:absolute;right:0;top:0;width:34%;height:34%}
+#land .hillPlant+.tag{position:relative;z-index:1}
+#garden button.fosterSeed,#options button.hillChoice:enabled{background:#eff6db;color:#255144}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .vista .glider,html:not(.quiet) .vista .bumble,html:not(.quiet) .fireflies{animation:hillFlight 4s ease-in-out infinite alternate}
+ html:not(.quiet) .vista .bumble{animation-delay:-2s}
+ html:not(.quiet) .vista .puppy,html:not(.quiet) .vista .grazer,html:not(.quiet) .hillPlant.bloom{animation:hillBreathe 3s ease-in-out infinite alternate;transform-origin:bottom}
+}
+@keyframes hillFlight{50%{transform:translate(98%,-79%) rotate(14deg)}100%{transform:translate(-90%,-45%) rotate(-15deg)}}
+@keyframes hillBreathe{to{transform:scale(1.035,.962) rotate(2deg)}}
+.hillCourier{position:absolute;bottom:0;left:34%;z-index:4;pointer-events:none;animation:backToHill 1.7s ease-in-out both}
+.hillCourier .icon{height:56px;width:56px}
+@keyframes backToHill{0%{transform:translate(120%,55%)}40%{transform:translate(20%,-12%)}65%{transform:translate(-70%,0)}100%{transform:translate(-160%,-25%);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .petals:before{content:"";position:absolute;background:#ffdfec;box-shadow:18px -8px 0 #ffc6ce,-9px 12px 0 #fff6ba;left:40%;top:10%;width:7px;height:5px;border-radius:0 80%;animation:fallPetals 2.9s ease-in infinite}
+}
+@keyframes fallPetals{0%{opacity:0}40%{opacity:1;transform:translate(-10px,13px) rotate(90deg)}100%{opacity:0;transform:translate(15px,40px) rotate(215deg)}}

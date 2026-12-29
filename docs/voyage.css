@@ -1,0 +1,115 @@
+#coach:not([hidden]),#speech,#buddy,.specimen,.filters,.gear{display:flex;align-items:center;gap:8px}
+#coach{background:#fff2c6;padding:6px 10px;justify-content:space-between;font-size:14px;font-weight:bold;color:#623d1e}
+#speech .icon,#skip,.specimen .icon{flex:none}
+#skip{padding:4px 8px;min-height:34px;font-size:12px}
+.focus-crop{position:relative;outline:3px solid #ffc334!important;outline-offset:-4px;box-shadow:inset 0 0 18px #ffe473}
+.focus-crop:after{content:'👇';position:absolute;right:8%;top:0;font-size:23px;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 1px #50341188)}
+.plot.focus-crop:after{font-size:clamp(24px,3vw,42px);right:14%;top:18%}
+#buddy{padding:9px 12px}
+#pet{flex:1;background:transparent;border:0;text-align:left;padding:2px;overflow-wrap:anywhere}
+#pet small,#options small{display:block}
+#courier{cursor:pointer;pointer-events:auto}
+.icon.puppy{background-image:url(puppy.webp)}
+[data-hat="1"]{--hat:0%}
+[data-hat="2"]{--hat:50%}
+[data-hat="3"]{--hat:100%}
+html:not([data-hat="0"]) #courier[data-pose=sit] #pug{background-image:url(puppy.webp);background-position:var(--hat) 50%!important;bottom:-6%}
+[data-collar="0"]{--leash:#26796f}
+[data-collar="1"]{--leash:#d96246}
+[data-collar="2"]{--leash:#d99d29}
+.portrait{text-align:center;background:radial-gradient(ellipse,#f7e7b6,transparent 70%)}
+.portrait .icon,.outcome>.icon,.catch .icon{height:auto;width:136px;aspect-ratio:1;margin:0}
+.portrait .icon,#pet .icon{position:relative}
+.portrait .icon:after,#pet .icon:after{content:'♥';position:absolute;right:0;bottom:4%;border-radius:50%;background:var(--leash);color:white;width:1.6em;line-height:1.6;text-align:center}
+#pet .icon:after{font-size:10px}
+#dogName,.gear select{font:inherit;font-size:16px;border-radius:9px;border:1px solid var(--line);background:#fffcf2;color:var(--ink);padding:8px;max-width:100%}
+.lesson{display:flow-root}
+.lesson .icon{float:left;width:66px;height:66px}
+.lesson b{color:var(--ink)}
+#options .stageList{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:14px 0}
+#options .spots{grid-template-columns:repeat(4,minmax(0,1fr))}
+#options :is(.stageList,.filters) button{padding:4px 0;text-align:center;margin:0;font-size:13px}
+#options .stageList small{font-size:11px;color:#92520f}
+#options .primary small{color:white}
+#options button[hidden]{display:none}
+#board button{min-height:0}
+#board button.possible{background:#ccecc3!important}
+#board button:has(.puppy){background:#ffe192}
+.track:after{content:"";position:absolute;left:var(--line-x);top:15%;bottom:12%;border-left:3px dashed #fff6bf;filter:drop-shadow(1px 0 1px #684428)}
+.outcome{text-align:center;position:relative;overflow:hidden;font-size:15px}
+.stars{color:#bf6906;font-size:30px;letter-spacing:6px;text-shadow:0 2px 0 #ffdf7c}
+.won:before,.won:after{content:'✦  ✧';position:absolute;left:5%;top:12%;color:#efb52c;font-size:26px}
+.won:after{left:auto;right:5%;top:25%}
+.icon.shoal{background-image:url(shoal.webp)}
+.icon.reef{background-image:url(reef.webp);border-radius:45%;mask-image:radial-gradient(ellipse,#000 58%,transparent 73%)}
+.icon.legends{background-image:url(legends.webp)}
+.sea.cove{background-image:url(coves.webp);background-size:200% 200%;height:auto;aspect-ratio:1.5}
+.intro:has(.gear) .cove{aspect-ratio:2.2}
+.gear{gap:5px}
+.gear label{flex:1;font-weight:bold;min-width:0}
+.gear select{display:block;width:100%;min-height:42px;font-size:14px;padding:3px}
+#gearTip{margin:8px 0}
+#meters progress{display:block;accent-color:#36856c;width:100%}
+#meters progress:last-child{accent-color:#c25636}
+.cove .bobber{box-shadow:0 2px 4px #242333;border:1px solid #642515}
+.cove .float1{background:linear-gradient(#c3ff38 50%,white 50%);box-shadow:0 0 14px #ecff64}
+.cove .float2{background:linear-gradient(#6c4bb4 50%,white 50%)}
+.cove.hit:after,.struggle:after{content:'';position:absolute;left:32%;top:74%;width:32%;height:13%;border-radius:50%;border:4px solid #ffffffe0;box-shadow:0 -7px 8px #e0fffc99}
+.cove .leap{position:absolute;inset:20% auto auto 33%;width:34%;aspect-ratio:1;filter:drop-shadow(0 4px 4px #17507677)}
+.cove .leap i{position:static;background-color:transparent;height:100%;width:100%;box-shadow:none;outline:none;animation:none!important}
+.catch{background:radial-gradient(ellipse,#a8edef,transparent 70%)}
+.precious{background:radial-gradient(ellipse,#ffdd7a,transparent 70%)}
+.filters{gap:4px;position:sticky;top:68px;background:#fffdf6;padding:6px 0;z-index:1}
+.specimen{padding:7px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.specimen .icon{width:21%;height:auto;aspect-ratio:1;max-width:95px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .focus-crop:after{animation:point .75s infinite alternate}
+ html:not(.quiet) .portrait .icon,html:not(.quiet) .won>.icon,html:not(.quiet) .stars,html:not(.quiet) .catch .icon{animation:proud .55s ease-out}
+ html:not(.quiet) .cove.hit:after,html:not(.quiet) .struggle:after,html:not(.quiet) .won:before,html:not(.quiet) .won:after{animation:ripple 1.1s infinite ease-out}
+ html:not(.quiet) .cove.struggle .leap{animation:leaping 1.3s infinite ease-in-out}
+ html:not(.quiet) .cove .bobber{animation:cast .5s ease-out,bob 1.4s .5s infinite alternate}
+}
+@keyframes point{to{translate:0 7px}}
+@keyframes proud{0%{scale:.8;opacity:.85}68%{scale:1.13;rotate:5deg}}
+@keyframes ripple{from{scale:.5}to{scale:1.6;opacity:0}}
+@keyframes leaping{0%,100%{translate:15% 28%;rotate:18deg}50%{translate:-10% -29%;rotate:-18deg}}
+@keyframes cast{from{translate:-100px 130px}50%{translate:-50px -60px}}
+@media(max-width:500px){
+ #coach{font-size:12px;padding:5px;gap:3px}
+ #speech .icon{margin:0;width:39px;height:39px}
+ footer{flex-wrap:wrap;gap:3px}
+ .gear select{font-size:12px}
+ #options .stageList small{font-size:10px}
+ #sheet>.line h2{font-size:16px}
+ .filters{top:66px}
+}
+#board.lighthouse{padding:6px;background:linear-gradient(#668ca3,#233951);border-radius:10px}
+#board.lighthouse button:disabled{background:#e6e0d1}
+#board.lighthouse button.water{background:#88bfd9}
+#board.lighthouse button{font-size:13px}
+.portrait .icon:before{content:'';position:absolute;top:45%;left:38%;width:31%;height:4%;border-radius:90% 20% 60% 60%;background:var(--leash);transform:rotate(-8deg);box-shadow:inset 0 1px #ffffff70,0 1px 1px #55260480}
+.pose1 .icon:before{left:35%;top:45%;rotate:-12deg}
+.pose2 .icon:before,.pose6 .icon:before{display:none}
+.pose3 .icon:before{top:47%;left:37%;rotate:9deg}
+.pose4 .icon:before{top:51%;left:37%;rotate:26deg}
+.pose5 .icon:before{top:46%;left:36%;rotate:10deg}
+.icon.friends{clip-path:inset(6% 0 2%)}
+.plot.focus-crop{outline:4px solid #ffdf58!important;outline-offset:-5px;z-index:1}
+.passport{background:#e3f0e5;color:#24554b;padding:12px;border-radius:12px;margin-bottom:7px}
+.passport progress{width:100%;display:block;accent-color:#bb630a;height:12px;margin:4px 0}
+#options:has(>.gameChoice){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#options:has(>.gameChoice) .intro{grid-column:1/-1}
+#options button.gameChoice{margin:0;line-height:1.45;color:var(--ink);padding:9px}
+#options .gameChoice small{font-size:12px;margin-top:3px}
+#options .gameChoice .icon{float:none;display:block;margin:0 auto 3px;width:60px;height:60px}
+#options button.gameChoice:first-of-type{background:#fff4d4;border-color:#d2a550}
+@media(max-width:450px){
+ #options button.gameChoice{font-size:13px;padding:7px}
+ #options .gameChoice small{font-size:11px}
+}
+.collection .postage{margin:4px auto 8px;border:3px solid white;outline:3px dotted #fff;background-repeat:no-repeat;box-shadow:1px 3px 6px #94754a77}
+.stamp0{background-image:url(day.webp);background-position:50% 48%;background-size:350% auto}
+.stamp1{background-image:url(morning.webp);background-position:12% top;background-size:260% auto}
+.stamp2{background-image:url(shops.webp);background-position:100% 100%;background-color:#b5e3ed}
+.stamp3{background-image:url(festival.webp);background-position:center;background-size:cover}
+.stamp4{background-image:url(coves.webp);background-position:95% 81%;background-size:300% 200%}

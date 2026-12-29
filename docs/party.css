@@ -1,0 +1,70 @@
+#partyGate:not([hidden]){width:100%;margin:0 0 6px;padding:6px 10px;display:block;text-align:left;min-height:56px;background:linear-gradient(105deg,#fffef2,#ffefc4);border:1px solid #edc77e;color:#794023}
+#partyGate small{display:block;font-weight:500}
+.gardenSprite{display:inline-block;width:44px;aspect-ratio:1;background:url(visitors.webp) no-repeat 0 0/300% 200%;vertical-align:middle}
+button>.gardenSprite{float:left;margin-right:8px}
+.duetMark{position:absolute;right:4%;bottom:34%;font-size:16px;color:#cc4554;background:#fff5d8;border-radius:50%;width:22px;line-height:22px;text-align:center;pointer-events:none;z-index:3}
+#options .duetPick,#options .planParty,.gardenFruit{background:#fff2cf;border:1px solid #e4ba75;color:#75411f}
+#options .duetPick small{margin-left:52px}
+.partyStamps,.partyControls{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.partyStamps span{border:1px dashed #a79f72;background:#fcf6dc;border-radius:9px;padding:6px;text-align:center;font-size:13px}
+.partyControls{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+.partyControls label{font-size:13px;font-weight:700}
+.partyControls select{display:block;width:100%;min-width:0;min-height:40px;font:inherit;background:#fffef4;color:#285347;border-radius:10px;border:1px solid #c5caa4}
+.partyFrame{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;aspect-ratio:1;width:min(100%,350px);margin:0 auto 9px;background:url(gardenparty.webp) 0 0/200% 200%;box-shadow:0 2px 4px #67301a30}
+.partyFrame.tier1{background-position:100% 0}.partyFrame.tier2{background-position:0 100%}.partyFrame.tier3{background-position:100% 100%}
+.partySite,.partyPiece{position:absolute;display:block;aspect-ratio:1;pointer-events:none}
+.partySite{width:69%;left:30%;bottom:5%}
+.tier2 .partySite,.tier3 .partySite{width:52%;left:0;bottom:11%}
+.tier2 .site1,.tier3 .site1{left:48%}
+.tier3 .site2{left:27%;bottom:19%;width:40%}
+.partyPiece{width:21%;left:4%;bottom:5%;filter:drop-shadow(0 2px 2px #44261247)}
+.partyPiece>.icon,.partyPiece>.gardenSprite{display:block;width:100%;height:100%;margin:0}
+.partyPiece.device{width:44%;left:45%;bottom:11%}
+.device.stage1{width:26%}
+.tender{width:26%;left:22%;bottom:11%}
+.rider{width:32%;bottom:28%;left:32%;transform-origin:50% -130%}
+.delivery{width:13%;left:39%;bottom:37%}
+.worker1{left:27%}
+.visitor{left:33%;width:15%;bottom:5%}.parent{left:12%;width:20%}
+.visit0,.visit1{bottom:36%}.visit0{width:12%}
+.visit5{bottom:33%;filter:drop-shadow(0 0 7px gold)}
+.host{width:23%;bottom:8%;left:9%}
+.partyFrame .parent{left:51%}
+.jewel{width:17%;left:69%;bottom:3%;background:radial-gradient(ellipse at 50% 100%,#e6a84b 29%,transparent 31%)}
+.jewel b{position:absolute;right:-8%;top:-5%;font-size:18px;color:#ffffdb;text-shadow:0 0 5px #ffbe00}
+.glow1{filter:drop-shadow(1px 2px 2px #85d7ff)}.glow2{filter:drop-shadow(0 0 6px #fff6b5)}
+.glow3{filter:drop-shadow(0 0 8px #ffb400)}.glow4{filter:drop-shadow(-3px -1px 6px #ff85e8) drop-shadow(4px 1px 5px #5de8ff)}
+.crown{width:58%;left:57%;bottom:72%}
+.piglet{left:86%;width:13%}.bunny{left:1%;width:11%;bottom:3%}
+.partyBird{bottom:47%;left:56%;width:13%}.walker{width:16%;left:38%;bottom:19%}
+.lightString,.partyStars{position:absolute;top:24%;left:11%;width:2%;aspect-ratio:1;border-radius:50%;background:white;color:var(--lamp);box-shadow:0 0 8px 3px, 48px 9px 5px 2px,99px 15px 6px 3px,150px 18px 5px 2px,203px 11px 6px 2px,259px 4px 5px 3px}
+.partyStars{top:8%;left:20%;color:white;width:1%}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) :is(.visitor,.parent,.bunny,.piglet,.walker){animation:partyWalk 5s ease-in-out infinite alternate}
+ html:not(.quiet) .parent{animation-delay:-2s}
+ html:not(.quiet) :is(.visit0,.visit1,.partyBird,.job0){animation:partyFlight 5s ease-in-out infinite alternate}
+ html:not(.quiet) :is(.lightString,.partyStars,.jewel b,.visit5){animation:partyShine 2s ease-in-out infinite alternate}
+ html:not(.quiet) .rider{animation:gardenSwing 1.5s ease-in-out infinite alternate}
+ html:not(.quiet) :is(.stage3.device0,.worker0,.job2,.worker2){animation:carry 4s ease-in-out infinite alternate}
+ html:not(.quiet) .worker1{transform-origin:center bottom;animation:gardenSwing 1.5s ease-in-out infinite alternate}
+ html:not(.quiet) .partyFrame :is(.bunny,.walker){animation:parade 9s linear infinite alternate}
+}
+@keyframes partyWalk{0%,100%{translate:0}20%,60%{translate:-16% -13%}40%{translate:-36% 0}80%{translate:12% 0}}
+@keyframes partyFlight{0%{translate:0}40%{translate:82% -55%;rotate:9deg}80%{translate:-34% -70%;rotate:-10deg}100%{translate:-10% 15%}}
+@keyframes partyShine{to{opacity:.54;scale:.88}}
+@keyframes gardenSwing{from{rotate:-9deg}to{rotate:9deg}}
+@keyframes carry{to{translate:14% 0}}
+@keyframes parade{from{left:2%;scale:-1 1}49%{left:80%;scale:-1 1}50%{left:80%;scale:1 1}to{left:2%;scale:1 1}}
+
+.sowKind{display:inline-block;background:#f2f2d9;padding:1px 6px;border-radius:5px;margin:2px 0;font-size:13px}
+.pawPath{position:absolute;left:12%;bottom:40%;z-index:2;width:7px;height:5px;border-radius:50%;background:#ffedce;box-shadow:-3px -4px 0 -1px #ffedce,1px -5px 0 -1px #ffedce,5px -3px 0 -1px #ffedce;rotate:23deg;filter:drop-shadow(0 1px 1px #724418);pointer-events:none}
+.pawPath:before,.pawPath:after{content:"";position:absolute;inset:0;box-shadow:inherit;border-radius:inherit;background:inherit;translate:12px -9px;rotate:22deg}
+.pawPath:after{translate:6px -21px;rotate:-20deg}
+.partyControls label:first-child,.partyControls label:last-child{grid-column:1/-1}
+.partyControls label:is(:first-child,:last-child){display:flex;gap:6px;align-items:center;white-space:nowrap}
+.partyControls label:is(:first-child,:last-child) select{flex:1}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .pawPath{animation:partyShine 1.6s ease-in-out infinite alternate}
+ html:not(.quiet) .partyFrame .visit1{animation:perch 6s ease-in-out infinite}
+}
+@keyframes perch{0%,100%{translate:0}30%{translate:125% -66%;rotate:8deg}48%,80%{translate:140% 0}64%{rotate:-17deg}}

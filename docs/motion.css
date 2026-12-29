@@ -1,0 +1,35 @@
+.coast {position:relative;pointer-events:none}
+#courier {position:absolute;bottom:1%;left:46%;width:14%;aspect-ratio:1.5;z-index:1;transform-origin:center bottom}
+#courier:before {content:"";position:absolute;bottom:0;left:5%;width:86%;height:10%;border-radius:50%;background:#69371448;filter:blur(1.6px)}
+#pug {position:absolute;inset:0;background:url(pug.webp) no-repeat 50% 13% / 300% 300%}
+.spark {position:absolute;height:1.1%;width:1.45%;border-radius:100%;background:white;opacity:0;box-shadow:0 0 4px white}
+#butterfly {position:absolute;top:0;left:0;width:3.1%;aspect-ratio:1.5;pointer-events:none;filter:drop-shadow(0 2px 2px #211e1766);z-index:2}
+#butterfly:before,#butterfly:after {content:"";position:absolute;height:100%;width:50%;background:radial-gradient(ellipse at 60% 60%,#ffeb97 25%,#ffae24 54%,#663710 65%);border-radius:85% 20% 80% 30%;transform-origin:right bottom}
+#butterfly:after {scale:-1 1}
+.fx {position:fixed;pointer-events:none;z-index:6}
+.pick {height:36px;width:36px;border-radius:50%;background:var(--island);border:2px solid #fff9de;box-shadow:0 3px 5px #57372455;background-size:510% 340%}
+.drop {width:7px;height:11px;border-radius:90% 15% 70% 55%;background:#6ad6ed;border:1px solid #e8fdff}
+.gold {width:15px;height:15px;background:#ffcd51;border:2px solid #d08c17;box-shadow:inset 2px 2px #ffed9b;border-radius:50%}
+.pollen {border-radius:80% 0;width:8px;height:8px;background:#fff69b}
+.letter {font-size:clamp(18px,3vw,32px);color:#aa432e;background:#fff9df;line-height:1;border-radius:4px;box-shadow:0 2px 4px #74371566}
+#motion {font-size:12px;border:0;background:none;margin-left:auto;align-self:center;padding:4px 6px;color:#315c4a}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.quiet) .spark {animation:shine 4s ease-in-out infinite}
+  html:not(.quiet) #butterfly {animation:drift 22s ease-in-out infinite}
+  html:not(.quiet) #butterfly:before,html:not(.quiet) #butterfly:after {animation:wing .19s ease-in-out infinite alternate}
+}
+@keyframes shine {0%,72%,100%{opacity:0;transform:scaleX(.3)}85%{opacity:1;transform:scaleX(1.6)}}
+@keyframes wing {to{transform:scaleX(.2) rotate(14deg)}}
+@keyframes drift {
+  0%,100%{left:12%;top:31%;transform:rotate(-22deg)}
+  15%{left:35%;top:40%;transform:rotate(28deg)}
+  23%{left:41%;top:33%;transform:rotate(8deg)}
+  38%{left:62%;top:61%;transform:rotate(35deg)}
+  54%{left:87%;top:51%;transform:rotate(-30deg)}
+  68%{left:76%;top:36%;transform:rotate(-10deg)}
+  77%{left:56%;top:44%;transform:rotate(-36deg)}
+  89%{left:30%;top:27%;transform:rotate(-8deg)}
+}
+.quiet #butterfly,.quiet .fx {display:none}
+.quiet .tag {animation:none}
+@media(prefers-reduced-motion:reduce){#butterfly,.fx,#motion{display:none}}

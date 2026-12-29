@@ -1,0 +1,51 @@
+.icon.handcart{background-image:url(handcart.webp)}
+.icon.helpers{background-image:url(helpers.webp)}
+#gardenCart:not([hidden]),#standOpen:not([hidden]){display:block;width:100%;background:#fff4d7;color:#604120;border:1px solid #dfc183;margin:5px 0;padding:6px 12px;text-align:left;min-height:52px}
+#gardenCart small{display:block;font-weight:normal}
+#standOpen .icon,#gardenCart .icon{height:39px;width:39px}
+#garden #mixSeeds{background:#edf6e2;color:#24503d;border:1px solid #b7cba7;margin:0 0 6px;padding:6px 12px}
+#garden #mixSeeds[hidden],#gardenCart[hidden],#standOpen[hidden]{display:none}
+.mixRow{display:flow-root;padding:5px 0;border-bottom:1px dotted var(--line);line-height:1.5}
+.mixRow .icon{float:left}
+.standBanner,.reunion{position:relative;overflow:hidden;isolation:isolate;border-radius:15px;margin-bottom:10px}
+.standBanner:before,.reunion{background:url(reunion.webp) 0 0/200% 200%}
+.standBanner:before{content:"";position:absolute;inset:0;background-size:200% auto;background-position:0 17%;z-index:-1}
+.standBanner{display:flex;align-items:end;min-height:132px;padding:8px;gap:3px}
+.standBanner b{background:#173d35ed;color:#fff8d9;border-radius:9px;padding:6px 10px;font-size:14px}
+.standBanner .icon{width:64px;height:64px;filter:drop-shadow(0 2px 2px #47220899);margin:0;flex-shrink:0}
+.reunion{aspect-ratio:1}
+.reunion.r1{background-position:100% 0}
+.reunion.r2{background-position:0 100%}
+.reunion.r3{background-position:100% 100%}
+.standPicker{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:7px;padding:10px;border-radius:13px;background:#eef4df;margin-bottom:14px}
+.standPicker select{display:block;width:100%;font:inherit;min-height:38px;border-radius:8px;color:#224636;background:white;border:1px solid #abbd94}
+.standPicker button,.standPicker small{grid-column:1/-1}
+#options .standPicker button{margin:0;text-align:center}
+#options #standFeature:enabled,#options .deliverCart:enabled,#options .buildHill:enabled{background:#245647;color:white}
+#options .workSupply,#options .workHelp,#options .workFinish{background:#f2f6e5;color:#2d523a}
+.vista .site{width:43%;bottom:0;left:0}
+.vista .made{width:34%;left:36%;bottom:0}
+.vista .helping{width:36%;left:6%;bottom:19%;transform-origin:bottom}
+#saleHint{display:block;color:#974226}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.quiet) .vista .helping{animation:lendHand 2.7s ease-in-out infinite alternate}
+ html:not(.quiet) .standBanner .icon{animation:arriveBasket .5s ease-out}
+}
+@keyframes lendHand{to{transform:rotate(5deg) translateY(3%)}}
+@keyframes arriveBasket{from{transform:translateX(-75%) rotate(-10deg)}}
+#options .deliverCart:enabled small,#options .buildHill:enabled small{color:#e0f5d3}
+#options .standPicker small{font-size:13px}
+#options .standBanner b{font-size:clamp(12px,3.3vw,15px)}
+#options .standBanner:before{background-position:0 10%}
+.vista .site{width:39%;left:0;bottom:2%}
+.vista .made{width:31%;left:31%;bottom:0}
+.vista .helping{left:3%;bottom:23%}
+.vista:has(.site) .blooms,.vista:has(.made) .blooms{left:38%;bottom:20%;width:22%}
+.vista:has(.made) .puppy{left:66%;width:31%}
+#options .workHelp small,#options .workFinish small,#options .workSupply small{color:#46502f}
+.finishing{display:grid;grid-template-columns:46% minmax(0,1fr);gap:12px;align-items:center;line-height:1.5}
+.finishing b{color:#22553d;font-size:16px}
+#options .finishing p{margin:4px 0;color:#825326}
+#options:has(.finishing) button{margin-top:6px}
+#options:has(.finishing) .notice{margin:8px 0 4px}
+@media(max-width:370px){.finishing{font-size:12px;gap:8px}#options .finishing p{font-size:12px}}

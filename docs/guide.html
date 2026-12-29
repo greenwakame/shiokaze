@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ポチと歩く牧場ツアー｜しおかぜ牧場</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#d6eee8,#faf5e7 70%);font:16px/1.75 "Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;color:#354538}
+main{width:min(1040px,94%);margin:auto;padding:4vh 0}
+header,nav,.chapter,footer,#choices{display:flex;align-items:center;gap:8px}
+header,footer{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(20px,3vw,31px);letter-spacing:.06em;color:#1e5445;line-height:1.3}
+small,.chapter{font-size:14px;color:#755032;font-weight:bold}
+a,button{font:inherit;font-weight:bold;color:#195c50;cursor:pointer;touch-action:manipulation}
+button,.go{border:1px solid #c8d5c9;border-radius:14px;background:#fffdf7;min-height:44px;padding:8px 14px;line-height:1.5}
+a{text-underline-offset:4px}
+.go{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+a:focus-visible,button:focus-visible{outline:3px solid #ba4b25;outline-offset:2px}
+button:hover,.go:hover{box-shadow:0 3px 8px #32564629}
+nav{margin:24px 0 14px;display:grid;grid-template-columns:repeat(6,1fr)}
+nav button{font-size:15px;border-radius:24px;padding:4px;background:#ffffff9c}
+[aria-current=step],.primary{color:white;background:#216653;border-color:#216653}
+article{display:grid;grid-template-columns:52% 1fr;background:#fffef7;border:1px solid #e4ddc7;border-radius:26px;box-shadow:0 14px 32px #3e422118;overflow:hidden}
+figure{margin:0;position:relative;align-self:center;padding:14px}
+#picture{position:relative;aspect-ratio:1.5;border-radius:18px;overflow:hidden;background:center/cover no-repeat}
+#picture.square{aspect-ratio:1.25;width:88%;margin:auto}
+#picture .sprite{position:absolute;bottom:4%;width:32%;filter:drop-shadow(0 5px 2px #432d1933)}
+.sprite{display:inline-block;aspect-ratio:1;background-size:300% 300%;flex:none}
+#tile{position:absolute;top:33%;left:0;width:34%;height:34%;background-image:url(morning.webp)}
+#target{position:absolute;left:1%;top:34%;width:32%;height:32%;background:none;border:4px solid #ffe283;box-shadow:0 0 0 2px #88572a,0 0 18px 6px #ffea84 inset}
+#target:focus-visible{outline-offset:-8px;outline-color:white}
+#target span{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#533411;background:#fff8d8;border-radius:20px;padding:2px 9px;font-size:clamp(12px,2.8vw,15px)}
+figcaption{margin:10px 0 2px;font-size:14px;color:#715939;text-align:center;font-weight:bold}
+section{padding:32px 28px 32px 14px;align-self:center}
+.chapter .sprite{width:54px}
+h2{font-size:clamp(21px,2.35vw,26px);line-height:1.45;margin:8px 0;color:#224f41;text-wrap:balance}
+h2:focus{outline:none}
+#copy{min-height:5.25em}
+#choices{flex-wrap:wrap;margin-top:20px}
+#choices>*{flex:auto}
+footer{margin:14px 0;font-size:14px}
+footer button{background:transparent;border-color:transparent}
+button:disabled{color:#818477;cursor:default;box-shadow:none}
+#save{font-size:14px;color:#625d4d;padding:12px 0;border-top:1px solid #d7d6c6}
+@media(max-width:780px){
+ main{max-width:550px;padding:14px 0}
+ header .go,nav button{font-size:13px}
+ nav{grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
+ nav button{min-height:38px}
+ article{display:block;border-radius:18px}
+ figure{padding:9px 9px 0}
+ #picture{max-height:32vh;min-height:156px;margin:auto;width:auto;max-width:100%}
+ #picture.square{width:auto}
+ figcaption{margin:5px 0 0;font-size:12px}
+ section{padding:6px 15px 16px}
+ .chapter .sprite{width:38px}
+ #copy{font-size:15px;min-height:0}
+ h2{margin:3px 0 5px}
+ #choices{margin-top:12px}
+ #choices>*{font-size:15px;padding:7px 10px}
+ footer{margin:4px 0}
+}
+</style>
+<main>
+<header><div><small>しおかぜ牧場</small><h1>ポチと歩く牧場ツアー</h1></div><a class="go" href="index.html">本編へ</a></header>
+<nav aria-label="好きな章から体験"></nav>
+<article>
+<figure><div id="picture"></div><figcaption></figcaption></figure>
+<section>
+<div class="chapter"><i class="sprite" style="background-image:url(puppy.webp);background-position:50% 0" aria-hidden="true"></i><span></span></div>
+<h2 tabindex="-1"></h2>
+<p id="copy"></p>
+<div id="choices"></div>
+</section>
+</article>
+<footer><button id="back">‹ ひとつ戻る</button><button id="next"></button></footer>
+<p id="save">ここは練習用です。好きな章から試せます。収穫やコインは本編に反映されません。<br>本編は登録不要で無料。同じブラウザで続きから遊べます。日本時間の午前0時に畑・所持金・施設・手帳が更新され、図鑑・記念庭園・写真・相棒の記録は残ります。</p>
+</main>
+<script>
+'use strict';
+const $=selector=>document.querySelector(selector);
+const chapters=[
+ ['畑','start'],['初出航','orders'],['牧場づくり','after'],['夕市','market'],['記念庭園','hill'],['見開き図鑑','pair']
+];
+// Each scene describes one choice in an example visit. Nothing reads the player's save.
+const field=(tile,label)=>({file:'morning',tile,label});
+const island=(index,...icons)=>({file:'bay',cols:2,rows:2,index,icons});
+const page=(file,index,cols=3,rows=3)=>({file,index,cols,rows});
+const scenes={
+ start:[0,field(0,'収穫 ×3'),'朝8時　自分の畑・6区画','ようこそ、牧場へ！',
+ 'ぼくはポチ。最初の目標は、島の人の注文を2件そろえて船を出すこと。まずは左上のトマトを押してみて。実った作物は、押すだけでかごに入るよ。',
+ ['トマトを収穫','seed']],
+ seed:[0,field(4,'種をまく'),'収穫かご　トマト 3個','空いた土に何をまく？',
+ '最初はすぐに育つ赤かぶにしよう。空いた区画を押すと、種の値段と育つまでの時間がわかるよ。赤かぶなら種は4枚、畑の時計で15分だよ。',
+ ['赤かぶをまく　−4枚','water']],
+ water:[0,field(1,'水やり'),'所持コイン　36枚 → 32枚','ひと手間で収穫が変わるよ',
+ '芽が出たね！　育つ前に一度水をやると、収穫が1個増えるよ。どちらで試してみる？',
+ ['芽に水をやる','wait'],['水をやらずに進む','dry']],
+ wait:[0,field(1),'水やり済み　あと15分','時間を進めてみよう',
+ '実際に待っていても育つけど、「次へ進む」を押すと、次に何かが実ったり、手紙が届いたりする時刻まで進むよ。今回は赤かぶが育つまで進めよう。',
+ ['次へ進む','ripe']],
+ ripe:[0,field(3,'収穫 ×4'),'朝8時15分　水やりで＋1個','赤かぶが4個できた！',
+ '赤かぶを押して、かごに入れよう。トマトと赤かぶがそろったら、次は島の人の注文を見に行こう。',['収穫 ×4','orders']],
+ dry:[0,field(3,'収穫 ×3'),'朝8時15分　水やりなし','水をやらなくても3個採れるよ',
+ 'このままでも最初の荷物には足りるよ。種代は同じだから、少ない区画でたくさん採りたいときは水をやろう。',['収穫 ×3','orders'],['水やりを試す','water']],
+ orders:[1,island(0,['villagers',0],['villagers',2]),'島の注文　ミナとナギ','3人のうち2人に届けよう',
+ '「島の注文」でミナとナギを選んでみよう。ミナはいちご3個、ナギはトマト4個と赤かぶ3個。注文を閉じたら、畑の「まとめて収穫」で残りの作物を集めてね。',
+ ['2件選んで、まとめて収穫','missing']],
+ missing:[1,island(0,['harvests',1],['dock',1]),'いちご 3/3　トマト 3/4　赤かぶ 達成','トマトがあと1個！',
+ '自分で育ててもいいし、島の人に分けてもらってもいいよ。ミナから「うちに寄ってね」って手紙が来ていたっけ。',
+ ['ご近所 → ミナ','visit'],['自分で育てる','grow']],
+ visit:[1,island(0,['friends',0],['harvests',1]),'ミナの畑　右下の6番','「ひとつ頂く」を押そう',
+ 'ミナの畑の右下に、赤いトマトがあるよ。おすそ分けは、実った株から1個ずつ。お礼に育ちかけの苗に水をやると、畑の時計で15分後に返事が届くよ。',
+ ['ひとつ頂く','ship']],
+ grow:[1,field(0),'トマトの種　10枚・90分','自分の畑で次の便の分も',
+ '空き区画にトマトをまこう。水やりして「次へ進む」で実るまで進めたら、4個採れるよ。今回の注文に1個使って、あとの3個は次の便に残せるね。',
+ ['育てて収穫','ship']],
+ ship:[1,island(1,['dock',0],['dock',1]),'積み荷　いちご3個・トマト4個・赤かぶ3個','さあ、初めての船出だ！',
+ 'もう一度「島の注文」を開いて「出航する」を押そう。作物の品質で売上も変わるよ。船が出るたびに、施設に使える資材も1つもらえるんだ。',
+ ['出航する','after']],
+ after:[2,island(1,['dock',0],['puppy',6]),'初出航おめでとう！　資材を1つ獲得','次は何をしてみたい？',
+ 'ぼくの本編の案内は初出航まで。最初の施設は資材1つで建築費が無料だよ。おすすめは、さっき採ったとうもろこしを使える鶏小屋。気分転換に浜辺にも行けるよ。',
+ ['鶏小屋で卵を作る','eggs'],['珍しい作物を育てる','berry'],['浜辺で遊ぶ','play']],
+ eggs:[2,island(1,['shops',0],['pasture',3]),'とうもろこし1個 → 60分 → 卵2個','鶏小屋をもう一度押そう',
+ '「牧場づくり」で鶏小屋を建てたら、もう一度鶏小屋を押してとうもろこしを渡そう。60分進めて卵を受け取ってね。Lv.5からは放牧場で動物のお世話もできるよ。',
+ ['次の船を準備する','cargo'],['ほかの遊びを見る','after']],
+ berry:[2,island(1,['puppy',7],['harvests',7]),'いちご ＋ 水やり ＋ 白い蝶','真珠いちごを育てよう',
+ 'レベルが上がったら白い蝶が手に入るよ。いちごをまいて水をやったら、実る前に「品種改良」で白い蝶を使ってみて。どんな実がなるかな？',
+ ['次の船を準備する','cargo'],['ほかの遊びを見る','after']],
+ play:[2,island(0,['puppy',3],['friends',4]),'遊び場　10種類・全105面','畑仕事の合間に、浜辺へ',
+ '「遊び場」でパグの配達や釣り、屋台番に挑戦できるよ。まずは「パグの配達びより」の「練習する」がおすすめ。時間を気にせず試せるよ。練習では記録や報酬は残らないよ。',
+ ['次の船を準備する','cargo'],['ほかの遊びを見る','after']],
+ cargo:[2,island(1,['dock',1],['dock',6]),'注文を選ぶ → 足りない分を育てる → 出航','売る前に、次の注文を見よう',
+ '「島の注文」で2件選ぶと、必要な数が取り置きになるよ。余った分は「収穫かご」で売って種代にしよう。卵を作りたいときは、とうもろこしを残してね。これで3便目を目指せるよ。',
+ ['3便出した先を見る','market']],
+ market:[3,{file:'festival'},'3便出航 → 画面上の「夕市」','島のみんなと夕市を開こう',
+ '3便目が出たら「夕市」を押してみて。夜まで待たなくていいよ。畑では注文を2件選ぶと、種袋や「おすすめの混植」で空き区画を活用できるよ。',
+ ['次の目標を手帳で探す','diary'],['庭園を見に行く','hill']],
+ diary:[3,island(3,['villagers',0],['villagers',1],['villagers',2]),'島の手帳　牧場編7段階 → 夕市編9件','迷ったときは「島の手帳」',
+ 'まずは収穫15個と、ご近所の苗のお手伝い3回。先に済ませたことも数えるよ。牧場編を終えたら、3人の依頼で島を育てよう。9件完成すると花火の工房が開くよ。',
+ ['丘の記念庭園へ','hill']],
+ hill:[4,page('hills',0),'夕市を開く ＋ 畑を12区画に拡張','丘に自分だけの庭を造ろう',
+ '「牧場づくり」で9区画に開拓し、Lv.10から追加の開拓で12区画に。丘ではミナの無料の花苗に水をやり、45分後に収穫しよう。庭づくりが40枚安くなるよ。',
+ ['花の坂道','flowers'],['木陰の牧場','animals'],['星明かりの果樹園','stars']],
+ flowers:[4,page('hills',2),'ミナの庭　花の坂道','花が咲いたら写真を撮ろう',
+ '花苗を育てて、坂道に花を咲かせよう。庭では花や柵を替えたり、好きな景色を3枚まで撮影したりできるよ。3か所とも仕上げると「庭びらき」が始まるよ。',
+ ['ほかの庭を見る','hill'],['庭びらきへ','pair']],
+ animals:[4,page('hills',5),'ソラの庭　木陰の牧場','大人の動物を木陰に招こう',
+ '卵や牛乳、羊毛が役に立つよ。第2段階になったら大人の動物にブラシとごはん。木陰へ招いてみてね。3か所とも仕上げると「庭びらき」が始まるよ。',
+ ['ほかの庭を見る','hill'],['庭びらきへ','pair']],
+ stars:[4,page('hills',8),'ナギの庭　星明かりの果樹園','夜の景色もお楽しみに',
+ '星の実を育てて、収穫した実を庭に飾ってみよう。夜の記念写真を撮りたいときは、画面上の風景を「夜」に切り替えてね。3か所とも仕上げると「庭びらき」が始まるよ。',
+ ['ほかの庭を見る','hill'],['庭びらきへ','pair']],
+ pair:[5,island(1,['harvests',0],['harvests',3]),'庭びらき　3か所の庭を完成させたら','ふた株の間に、誰かいるよ',
+ '「おすすめの混植」で赤かぶととうもろこしを選んで、花印の両方に水をやろう。手でまいたときは、両方の苗があるうちに見開き図鑑でこの組に印を付けてね。',
+ ['2株を収穫してみる','bunny']],
+ bunny:[5,island(1,['pasture',8],['meadow',0]),'出会い　親子うさぎ','次は途中で立ち止まろう',
+ 'この組をもう一度まいて、水をやったところだよ。放牧場にはお腹をすかせたうさぎがいるよ。とうもろこしが育つ前にごはんをあげるなら、どうする？',
+ ['赤かぶで止まる','pause'],['両方そろうまで進める','late']],
+ late:[5,island(2,['harvests',0],['harvests',3]),'赤かぶは15分、とうもろこしは480分','実がそろっても慌てずに',
+ 'まだ両方とも採っていなければ、赤かぶだけを先に摘もう。「まとめて収穫」で両方採ると、今回はお世話の機会を逃すよ。次からは途中で止まる予約もできるよ。',
+ ['赤かぶだけ摘む','feed'],['止まる予約を試す','bunny']],
+ pause:[5,island(1,['harvests',0],['pasture',8]),'「赤かぶで止まる」を予約 → 早送り','15分で赤かぶが実ったよ',
+ 'ここで花印の赤かぶを先に摘もう。とうもろこしはまだ畑に残してね。',['赤かぶだけ摘む','feed']],
+ feed:[5,island(1,['pasture',8],['puppy',6]),'畑の暮らし　「畑まで続く足跡」への道','うさぎにごはんをあげよう',
+ '「うさぎのお世話」を押して、今採った赤かぶを1個あげよう。注文の取り置きに入っている分は使えないから、余りを確認してね。最後にとうもろこしを収穫しよう。',
+ ['お世話してから収穫','tracks']],
+ tracks:[5,page('fieldbook',3,3,2),'畑の暮らし　畑まで続く足跡','赤かぶを見つけたね！',
+ 'うさぎの絵が増えたよ。今度は見開き図鑑で「親子うさぎ」を開いてソラの畑へ。育ちかけの苗に水をやって15分進めると、「お返し」の場面も見られるよ。',
+ ['最後の1枚のヒントを見る','present']],
+ present:[5,page('giftbook',3,3,2),'贈り物の例　ミナの押し花と「花飾りの親子」','同じふた株に、4つの物語',
+ '出会い、お返し、畑の暮らし、贈り物。6組で全部で24場面あるよ。ミナの組でもお返しを見たら、押し花を借りてソラの苗を手伝おう。返事のあとに親子うさぎの組を育てると、この絵が届くよ。',
+ ['庭にみんなを招待する','end']],
+ end:[5,page('parades',3,2,2),'庭びらき　みんなの記念撮影','明日も残る、島の思い出',
+ '違う3組を育てると招待状が1通。3人の組を1つずつ選ぶと、みんなで記念撮影だよ。無料のお茶会でも絵はがきが残るよ。さあ、本編で最初のトマトを採りに行こう！',
+ ['本編で遊ぶ','game'],['最初から見る','start']]
+};
+const trail=[];
+function action(label,destination,primary=false){
+ const link=destination==='game';
+ const el=document.createElement(link?'a':'button');
+ el.textContent=label;
+ if(link){el.href='index.html';el.className='go'}
+ else el.onclick=()=>show(destination);
+ if(primary)el.classList.add('primary');
+ return el;
+}
+function paint(el,file,index=0,cols=3,rows=3){
+ el.style.backgroundImage='url('+file+'.webp)';
+ el.style.backgroundSize=cols*100+'% '+rows*100+'%';
+ el.style.backgroundPosition=(index%cols)*100/(cols-1)+'% '+Math.floor(index/cols)*100/(rows-1)+'%';
+}
+function draw(art,first){
+ const frame=$('#picture');
+ frame.replaceChildren();
+ frame.removeAttribute('style');
+ frame.classList.toggle('square',Boolean(art.cols&&art.file!=='bay'));
+ if(art.cols)paint(frame,art.file,art.index,art.cols,art.rows);
+ else frame.style.backgroundImage='url('+art.file+'.webp)';
+ if(art.tile!=null){
+   const tile=document.createElement('div');
+   tile.id='tile';
+   tile.style.backgroundSize=(art.tile===1?'338%':'286%')+(art.tile>=3?' 265%':' 322%');
+   tile.style.backgroundPosition=(art.tile%3?'51.3%':'0')+(art.tile>=3?' 100%':' 46.6%');
+   frame.append(tile);
+   if(art.label){
+     const hit=action('',first[1]);
+     hit.id='target';
+     const tag=document.createElement('span');
+     tag.textContent=art.label;
+     hit.append(tag);
+     frame.append(hit);
+   }
+ }
+ art.icons?.forEach(([file,index],i)=>{
+   const icon=document.createElement('i');
+   icon.className='sprite';
+   icon.style.left=(34+(i-(art.icons.length-1)/2)*32)+'%';
+   paint(icon,file,index);
+   frame.append(icon);
+ });
+}
+function show(key,back=false){
+ const [chapter,art,caption,title,copy,...options]=scenes[key];
+ if(!back&&trail.at(-1)!==key)trail.push(key);
+ Array.from($('nav').children).forEach((button,i)=>{
+   if(i===chapter)button.setAttribute('aria-current','step');
+   else button.removeAttribute('aria-current');
+ });
+ draw(art,options[0]);
+ $('figcaption').textContent=caption;
+ $('.chapter span').textContent='第'+(chapter+1)+'章　'+chapters[chapter][0];
+ $('h2').textContent=title;
+ $('#copy').textContent=copy;
+ $('#choices').replaceChildren(...options.map(([label,to],i)=>action(label,to,i===0)));
+ $('#back').disabled=trail.length===1;
+ const next=chapters[chapter+1];
+ $('#next').textContent=next?'次の章　'+next[0]+' ›':'最初の章へ';
+ $('#next').onclick=()=>show(next?next[1]:'start');
+ if(back||trail.length>1){
+   $('h2').focus({preventScroll:true});
+   if($('article').getBoundingClientRect().top<0)$('article').scrollIntoView();
+ }
+}
+chapters.forEach(([name,to],i)=>$('nav').append(action((i+1)+' '+name,to)));
+$('#back').onclick=()=>{trail.pop();show(trail.at(-1),true)};
+show('start');
+</script>
+</html>
