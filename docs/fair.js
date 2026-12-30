@@ -123,6 +123,8 @@ function updateFair(){
   const view=[0,0,1,2,2,2,3][stage];
   el('community').style.backgroundPosition='center,'+(view%2*100)+'% '+(view>1?100:0)+'%';
   el('community').innerHTML='<span>'+landmark[stage]+'</span><b>'+ (next?'Lv.'+next[0]+' '+next[1]:'本日の牧場王')+'</b>';
+  const first=f.animals[0];
+  el('pasture').toggleAttribute('data-opening',!first||(first.kind===0&&!(first.growth>=3)));
   el('pasture').innerHTML=animalIcon(f.animals[0]||{kind:0})+'動物のお世話<small>'+(lv<5?'Lv.5で解放':f.animals.length+'匹 ・ '+f.animals.filter(a=>a.at<=s.now).length+'匹がお世話待ち')+'</small>';
   el('kitchen').innerHTML=icon('keepsakes',0)+'島の食堂<small>'+(f.served?'特別注文 '+f.served+'件':lv<8?'Lv.8で特別注文':'レシピと特別注文')+'</small>';
   el('task').textContent='おまけ目標　'+quest.title.replace('今日の野菜',items[4].name);

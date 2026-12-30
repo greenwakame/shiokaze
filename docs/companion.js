@@ -61,6 +61,7 @@ function coach(){
     if(t.step===4)return coach();
   }
   el('skip').textContent=tour.step===4&&s.boat?'完了':'スキップ';
+  el('speech').toggleAttribute('data-opening',tour.step!==4);
   el('speech').innerHTML=icon('puppy',tour.step===4?6:1)+escapeText(msg);
   target.classList.add('focus-crop');
 }
@@ -105,6 +106,7 @@ function petReaction(pose){
 function renderPortrait(){
   const pet=book.pet;
   const pose=Number(el('pet').dataset.reaction||petPose());
+  el('pet').toggleAttribute('data-opening',pose===0||pose===1);
   el('pet').innerHTML=icon('puppy',pose)+escapeText(pet.name)+'<small>'+(pose===7?'水やりしたよ！':pose===8?'宝箱を発見！':'なかよし Lv.'+petLevel())+'</small>';
 }
 function renderBuddy(){

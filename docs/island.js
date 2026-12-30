@@ -62,8 +62,7 @@ const island = (() => {
     }
   }
   function light(){
-    const hour=new Date(Date.now()+9*3600000).getUTCHours();
-    const auto=hour<5||hour>=19?'night':hour<10?'morning':hour<16?'day':'evening';
+    const auto=farmSky();
     sky.options[0].textContent='自動・'+names[auto];
     const phase=sky.value==='auto'?auto:sky.value;
     if(root.dataset.sky===phase) return;

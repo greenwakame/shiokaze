@@ -2,6 +2,19 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Choose the first background before CSS can request the default daylight sheet.
+function farmSky(){
+  const hour=new Date(Date.now()+9*3600000).getUTCHours()
+  return hour<5||hour>=19?'night':hour<10?'morning':hour<16?'day':'evening'
+}
+document.documentElement.dataset.sky=farmSky()
+document.documentElement.classList.add('wait-service','wait-bay')
+// Keep all decorations available if the optional loader itself fails to arrive.
+window.addEventListener('error',event=>{
+  if(event.target?.id==='farm-loader') document.documentElement.classList.remove('wait-service','wait-bay')
+},true)
+</script>
 <title>しおかぜ牧場｜一日ひとつの島の畑</title>
 <meta name="description" content="海辺の畑で野菜を育て、ご近所さんと助け合って船で出荷。パグのポチと遊べる登録不要の無料ブラウザゲームです。">
 <link rel="canonical" href="https://greenwakame.github.io/shiokaze/">
@@ -12,6 +25,14 @@
 <meta property="og:image" content="https://greenwakame.github.io/shiokaze/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+/* Same sprite coordinates, including the transparent sampling margins. */
+#speech[data-opening] .puppy, #pet[data-opening] .puppy{background-image:var(--first-puppy,url(puppy-start.webp))}
+#pasture[data-opening] .pasture{background-image:var(--first-pasture,url(pasture-start.webp))}
+#kitchen .keepsakes{background-image:var(--first-keepsakes,url(keepsakes-start.webp))}
+html.wait-service .services button .icon{background-image:none!important}
+html #community{background-color:#265a50}
+html.wait-bay #community{background-image:none}
+
 .farm-links{margin:12px auto 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 18px;font-size:13px;color:#38584b}
 .farm-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px;color:var(--ink)}
 
@@ -154,21 +175,21 @@ dialog::backdrop{background:#13261977}
 <a href="guide.html">牧場ツアー</a>
 <a href="https://greenwakame.github.io/greenwakame/works/">その他の作品</a>
 <a href="https://github.com/greenwakame/shiokaze/blob/main/CREDITS.md">クレジット</a>
-<span>しおかぜ牧場 v1.0.0</span></div>
+<span>しおかぜ牧場 v1.0.1</span></div>
 </main>
 <dialog id="sheet" aria-labelledby="question">
 <div class="line"><h2 id="question"></h2><form method="dialog"><button>閉じる</button></form></div>
 <div id="options"></div></dialog>
-<script src="island.js"></script>
+<script src="island.js?v=1.0.1"></script>
 <script src="motion.js"></script>
 <script src="harbor.js"></script>
 <script src="farm.js"></script>
 <script src="market.js"></script>
 <script src="games.js"></script>
-<script src="companion.js"></script>
+<script src="companion.js?v=1.0.1"></script>
 <script src="angler.js"></script>
 <script src="stages.js"></script>
-<script src="fair.js"></script>
+<script src="fair.js?v=1.0.1"></script>
 <script src="ranch.js"></script>
 <script src="evening.js"></script>
 <script src="tending.js"></script>
@@ -180,4 +201,5 @@ dialog::backdrop{background:#13261977}
 <script src="duet.js"></script>
 <script src="party.js"></script>
 <script src="start.js"></script>
+<script id="farm-loader" src="loading.js"></script>
 </html>

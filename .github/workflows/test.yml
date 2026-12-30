@@ -8,12 +8,19 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --package-lock=false playwright@1.60.0
+      - run: npm install --no-save --package-lock=false playwright@1.60.0 pngjs@7.0.0
       - run: node tests/balance.cjs
       - run: node tests/guide.cjs
       - run: node tests/daycycle.cjs
       - run: node tests/duet-edges.cjs
       - run: node tests/party-edges.cjs
+      - name: Check cold start, artwork and audio against v1.0.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/farm-base"
+          git archive e8075638568fdd0fbb10add1fd3b01e9ef22277e docs | tar -x -C "$RUNNER_TEMP/farm-base"
+          BASE_DOCS="$RUNNER_TEMP/farm-base/docs" node tests/loading.cjs
