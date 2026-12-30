@@ -114,6 +114,11 @@ async function main(){
     await farm(browser,url,{fail:true})
     console.log('PASS phases, no unused backgrounds, lossless sheet fallback')
     if(!baseline)return
+    // GPU compositing can round the same decoded WebP differently across
+    // repaints. Use a fixed renderer only for lossless pixel comparisons.
+    // Timing, fallback and interaction checks above use regular Chrome.
+    await browser.close()
+    browser = await chromium.launch({channel:'chrome',headless:true,args:['--disable-gpu']})
     for(const [width,density,hour] of [[390,1,0],[390,1,12],[390,3,0],[390,3,12],[1320,1,0]]){
       const options={width,density,hour}
       const a=PNG.sync.read(await farm(browser,local+'/old/',{...options,old:true}))
